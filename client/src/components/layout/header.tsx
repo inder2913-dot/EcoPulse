@@ -48,7 +48,7 @@ export default function Header() {
           </div>
           
           <div className="flex items-center space-x-4">
-            <div className="text-sm font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent px-4 py-2 bg-gradient-to-r from-blue-50/80 to-purple-50/80 rounded-full border border-blue-200/30 shadow-lg backdrop-blur-sm" data-testid="text-organization">
+            <div className="text-sm font-bold bg-gradient-to-r from-blue-600 via-blue-700 to-purple-700 bg-clip-text text-transparent px-4 py-2 bg-gradient-to-r from-blue-50/80 to-purple-50/80 rounded-full border border-blue-200/30 shadow-lg backdrop-blur-sm" data-testid="text-organization">
               {(user as any)?.organizationId ? "ACME Corp" : "ACME Corp"}
             </div>
             
