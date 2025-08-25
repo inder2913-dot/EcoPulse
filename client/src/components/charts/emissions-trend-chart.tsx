@@ -26,7 +26,7 @@ export default function EmissionsTrendChart({ data }: EmissionsTrendChartProps) 
   return (
     <ResponsiveContainer width="100%" height="100%">
       <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
-        <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
+        <CartesianGrid strokeDasharray="3 3" stroke="#d1d5db" />
         <XAxis 
           dataKey="month" 
           axisLine={false}
