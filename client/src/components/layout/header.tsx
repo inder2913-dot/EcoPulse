@@ -44,7 +44,6 @@ export default function Header() {
                 Hexaware EcoPulse
               </h1>
             </div>
-            <span className="text-sm font-medium bg-gradient-to-r from-gray-600 to-blue-600 bg-clip-text text-transparent">Sustainability Tracker</span>
           </div>
           
           <div className="flex items-center space-x-4">
