@@ -10,23 +10,23 @@ import { interpolateBlues } from "d3-scale-chromatic";
 
 // ACME Corp emissions data by country (in metric tons) - where ACME operates
 const countryEmissions = {
-  USA: 1847, // Major operations in Silicon Valley, Austin, New York
-  GBR: 1245, // London headquarters, Manchester office
-  DEU: 892,  // Berlin, Frankfurt offices
-  JPN: 734,  // Tokyo, Osaka operations
-  CAN: 567,  // Toronto, Vancouver offices
-  AUS: 489,  // Sydney, Melbourne operations
-  SGP: 445,  // Asia-Pacific hub
-  FRA: 398,  // Paris office
-  IND: 356,  // Bangalore, Mumbai development centers
-  NLD: 298,  // Amsterdam office
-  ZAF: 267,  // Cape Town, Johannesburg offices
-  CHE: 245,  // Zurich office
-  CHL: 198,  // Santiago office
-  SWE: 189,  // Stockholm office
-  NOR: 167,  // Oslo operations
-  FIN: 134,  // Helsinki office
-  DNK: 123   // Copenhagen office
+  "United States of America": 1847, // Major operations in Silicon Valley, Austin, New York
+  "United Kingdom": 1245, // London headquarters, Manchester office
+  "Germany": 892,  // Berlin, Frankfurt offices
+  "Japan": 734,  // Tokyo, Osaka operations
+  "Canada": 567,  // Toronto, Vancouver offices
+  "Australia": 489,  // Sydney, Melbourne operations
+  "Singapore": 445,  // Asia-Pacific hub
+  "France": 398,  // Paris office
+  "India": 356,  // Bangalore, Mumbai development centers
+  "Netherlands": 298,  // Amsterdam office
+  "South Africa": 267,  // Cape Town, Johannesburg offices
+  "Switzerland": 245,  // Zurich office
+  "Chile": 198,  // Santiago office
+  "Sweden": 189,  // Stockholm office
+  "Norway": 167,  // Oslo operations
+  "Finland": 134,  // Helsinki office
+  "Denmark": 123   // Copenhagen office
 };
 
 const geoUrl = "https://raw.githubusercontent.com/holtzy/D3-graph-gallery/master/DATA/world.geojson";
@@ -65,8 +65,13 @@ export default function WorldEmissionsMap({ data = countryEmissions }: WorldEmis
         <Geographies geography={geoUrl}>
           {({ geographies }: any) =>
             geographies.map((geo: any) => {
-              const countryCode = geo.properties.ISO_A3;
-              const emissions = data[countryCode] || 0;
+              const countryName = geo.properties.name;
+              const emissions = data[countryName] || 0;
+              
+              // Debug: show which countries have emissions data
+              if (emissions > 0) {
+                console.log('Found emissions for:', countryName, emissions);
+              }
               
               return (
                 <Geography
