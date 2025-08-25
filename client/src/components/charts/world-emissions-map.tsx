@@ -8,38 +8,23 @@ import {
 import { scaleSequential } from "d3-scale";
 import { interpolateBlues } from "d3-scale-chromatic";
 
-// Mock data for CO2 emissions by country (in metric tons)
+// ACME Corp emissions data by country (in metric tons) - where ACME operates
 const countryEmissions = {
-  USA: 5416,
-  CHN: 10065,
-  IND: 2654,
-  RUS: 1711,
-  JPN: 1162,
-  DEU: 759,
-  IRN: 729,
-  SAU: 672,
-  KOR: 616,
-  CAN: 573,
-  IDN: 568,
-  ZAF: 476,
-  MEX: 475,
-  TUR: 448,
-  AUS: 417,
-  BRA: 394,
-  GBR: 379,
-  POL: 342,
-  FRA: 330,
-  ITA: 330,
-  UKR: 323,
-  THA: 323,
-  EGY: 249,
-  ARG: 201,
-  MYS: 254,
-  NLD: 162,
-  UAE: 234,
-  VNM: 282,
-  KAZ: 257,
-  PAK: 244
+  USA: 1847, // Major operations in Silicon Valley, Austin, New York
+  GBR: 1245, // London headquarters, Manchester office
+  DEU: 892,  // Berlin, Frankfurt offices
+  JPN: 734,  // Tokyo, Osaka operations
+  CAN: 567,  // Toronto, Vancouver offices
+  AUS: 489,  // Sydney, Melbourne operations
+  SGP: 445,  // Asia-Pacific hub
+  FRA: 398,  // Paris office
+  IND: 356,  // Bangalore, Mumbai development centers
+  NLD: 298,  // Amsterdam office
+  CHE: 245,  // Zurich office
+  SWE: 189,  // Stockholm office
+  NOR: 167,  // Oslo operations
+  FIN: 134,  // Helsinki office
+  DNK: 123   // Copenhagen office
 };
 
 const geoUrl = "https://raw.githubusercontent.com/holtzy/D3-graph-gallery/master/DATA/world.geojson";
@@ -53,16 +38,17 @@ export default function WorldEmissionsMap({ data = countryEmissions }: WorldEmis
   const colorScale = scaleSequential(interpolateBlues).domain([0, maxEmission]);
 
   return (
-    <div className="w-full h-full">
-      <ComposableMap
-        projectionConfig={{
-          rotate: [-10, 0, 0],
-          scale: 130
-        }}
-        width={800}
-        height={400}
-        style={{ width: "100%", height: "auto" }}
-      >
+    <div className="w-full h-full overflow-hidden">
+      <div className="w-full" style={{ height: '320px', overflow: 'hidden' }}>
+        <ComposableMap
+          projectionConfig={{
+            rotate: [-10, 0, 0],
+            scale: 130
+          }}
+          width={800}
+          height={320}
+          style={{ width: "100%", height: "100%" }}
+        >
         <Sphere stroke="#E4E5E6" strokeWidth={0.5} id="sphere" fill="transparent" />
         <Graticule stroke="#E4E5E6" strokeWidth={0.5} />
         <Geographies geography={geoUrl}>
@@ -105,25 +91,33 @@ export default function WorldEmissionsMap({ data = countryEmissions }: WorldEmis
             })
           }
         </Geographies>
-      </ComposableMap>
+        </ComposableMap>
+      </div>
       
       {/* Legend */}
-      <div className="mt-4 flex items-center justify-center space-x-6">
-        <div className="flex items-center space-x-2">
-          <div className="w-4 h-4 bg-blue-100 border border-gray-200"></div>
-          <span className="text-xs text-gray-600">Low</span>
-        </div>
-        <div className="flex items-center space-x-2">
-          <div className="w-4 h-4 bg-blue-300 border border-gray-200"></div>
-          <span className="text-xs text-gray-600">Medium</span>
-        </div>
-        <div className="flex items-center space-x-2">
-          <div className="w-4 h-4 bg-blue-600 border border-gray-200"></div>
-          <span className="text-xs text-gray-600">High</span>
-        </div>
-        <div className="flex items-center space-x-2">
-          <div className="w-4 h-4 bg-blue-900 border border-gray-200"></div>
-          <span className="text-xs text-gray-600">Very High</span>
+      <div className="mt-4 space-y-2">
+        <h4 className="text-sm font-medium text-gray-700 text-center">ACME Corp CO₂ Emissions (tCO₂e)</h4>
+        <div className="flex items-center justify-center space-x-6">
+          <div className="flex items-center space-x-2">
+            <div className="w-4 h-4 rounded" style={{ backgroundColor: '#f0f9ff' }}></div>
+            <span className="text-xs text-gray-600">100-300</span>
+          </div>
+          <div className="flex items-center space-x-2">
+            <div className="w-4 h-4 rounded" style={{ backgroundColor: '#bae6fd' }}></div>
+            <span className="text-xs text-gray-600">300-500</span>
+          </div>
+          <div className="flex items-center space-x-2">
+            <div className="w-4 h-4 rounded" style={{ backgroundColor: '#7dd3fc' }}></div>
+            <span className="text-xs text-gray-600">500-800</span>
+          </div>
+          <div className="flex items-center space-x-2">
+            <div className="w-4 h-4 rounded" style={{ backgroundColor: '#38bdf8' }}></div>
+            <span className="text-xs text-gray-600">800-1200</span>
+          </div>
+          <div className="flex items-center space-x-2">
+            <div className="w-4 h-4 rounded" style={{ backgroundColor: '#0284c7' }}></div>
+            <span className="text-xs text-gray-600">1200+</span>
+          </div>
         </div>
       </div>
     </div>
