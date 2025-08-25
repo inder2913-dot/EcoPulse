@@ -33,7 +33,7 @@ export default function OverviewTab() {
 
   // Mock data structure - in real app this would come from the API
   const kpiData = {
-    totalCO2e: metrics?.totalCO2e || 2847,
+    totalCO2e: (metrics as any)?.totalCO2e || 2847,
     monthlyCO2e: 237,
     targetProgress: 78,
     carbonIntensity: 4.2,
@@ -47,28 +47,32 @@ export default function OverviewTab() {
       description: "AWS, Azure, GCP workloads",
       emissions: 1247,
       percentage: 43.8,
-      color: "bg-hexaware-blue",
+      color: "#3b82f6",
+      bgClass: "bg-blue-500",
     },
     {
       name: "Buildings & Facilities", 
       description: "HVAC, lighting, water usage",
       emissions: 892,
       percentage: 31.3,
-      color: "bg-hexaware-red",
+      color: "#ef4444",
+      bgClass: "bg-red-500",
     },
     {
       name: "Transportation",
       description: "Employee commuting, business travel", 
       emissions: 485,
       percentage: 17.0,
-      color: "bg-hexaware-yellow",
+      color: "#f59e0b",
+      bgClass: "bg-yellow-500",
     },
     {
       name: "Endpoints",
       description: "Laptops, desktops, mobile devices",
       emissions: 223,
       percentage: 7.8,
-      color: "bg-hexaware-green",
+      color: "#10b981",
+      bgClass: "bg-green-500",
     },
   ];
 
@@ -176,7 +180,7 @@ export default function OverviewTab() {
           </CardHeader>
           <CardContent>
             <div className="h-64">
-              <EmissionsTrendChart data={emissionsTrend} />
+              <EmissionsTrendChart data={emissionsTrend as any} />
             </div>
           </CardContent>
         </Card>
@@ -206,7 +210,7 @@ export default function OverviewTab() {
                 className="flex items-center justify-between p-4 border border-gray-100 rounded-lg"
               >
                 <div className="flex items-center space-x-4">
-                  <div className={`w-4 h-4 ${category.color} rounded-full`}></div>
+                  <div className={`w-4 h-4 ${category.bgClass} rounded-full`}></div>
                   <div>
                     <h4 className="font-medium text-gray-900" data-testid={`text-category-${index}`}>
                       {category.name}
