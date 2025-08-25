@@ -42,7 +42,7 @@ export default function WorldEmissionsMap({ data = countryEmissions }: WorldEmis
   
   // Custom color mapping with high contrast for better visibility
   const getCountryColor = (emissions: number) => {
-    if (emissions === 0) return "#f8fafc";        // Very light gray
+    if (emissions === 0) return "#e2e8f0";        // Light gray - clearly visible empty countries
     if (emissions < 200) return "#fed7aa";        // Light orange
     if (emissions < 400) return "#fb923c";        // Medium orange  
     if (emissions < 600) return "#ea580c";        // Dark orange
@@ -80,24 +80,24 @@ export default function WorldEmissionsMap({ data = countryEmissions }: WorldEmis
                   key={geo.rsmKey}
                   geography={geo}
                   fill={getCountryColor(emissions)}
-                  stroke="#FFFFFF"
-                  strokeWidth={0.5}
+                  stroke="#94a3b8"
+                  strokeWidth={0.8}
                   style={{
                     default: {
-                      stroke: "#FFFFFF",
-                      strokeWidth: 0.5,
+                      stroke: "#94a3b8",
+                      strokeWidth: 0.8,
                       outline: "none",
                     },
                     hover: {
                       fill: "#3b82f6",
-                      stroke: "#FFFFFF",
-                      strokeWidth: 0.75,
+                      stroke: "#64748b",
+                      strokeWidth: 1.0,
                       outline: "none",
                     },
                     pressed: {
                       fill: "#1d4ed8",
-                      stroke: "#FFFFFF",
-                      strokeWidth: 0.75,
+                      stroke: "#64748b",
+                      strokeWidth: 1.0,
                       outline: "none",
                     },
                   }}
