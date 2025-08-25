@@ -19,12 +19,11 @@ export default function Header() {
   return (
     <>
       {/* Hexaware Corporate Banner */}
-      <div className="bg-gradient-to-r from-blue-600 via-blue-700 to-indigo-700 text-white text-sm shadow-lg relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-blue-500/20 to-purple-500/20"></div>
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
+      <div className="bg-blue-900 text-white text-sm shadow-lg">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-10">
             <div className="flex items-center space-x-6">
-              <span className="font-black text-white tracking-wider text-glow">HEXAWARE</span>
+              <span className="font-black text-white tracking-wider">HEXAWARE</span>
             </div>
             <div className="hidden md:flex items-center space-x-6">
               <Search className="h-4 w-4 text-blue-100 hover:text-white cursor-pointer" />
