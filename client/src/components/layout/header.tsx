@@ -23,7 +23,7 @@ export default function Header() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-10">
             <div className="flex items-center space-x-6">
-              <span className="font-black text-white tracking-wider">HEXAWARE</span>
+              <span className="font-black text-white tracking-wider text-lg italic">HEXAWARE</span>
             </div>
             <div className="hidden md:flex items-center space-x-6">
               <Search className="h-4 w-4 text-blue-100 hover:text-white cursor-pointer" />
