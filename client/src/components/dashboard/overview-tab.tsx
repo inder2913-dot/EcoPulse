@@ -5,6 +5,7 @@ import { Progress } from "@/components/ui/progress";
 import { ArrowDown, ArrowUp, TrendingDown, TrendingUp, Target, Zap, BarChart3, Calendar, Users } from "lucide-react";
 import EmissionsTrendChart from "@/components/charts/emissions-trend-chart";
 import CategoryPieChart from "@/components/charts/category-pie-chart";
+import WorldEmissionsMap from "@/components/charts/world-emissions-map";
 
 export default function OverviewTab() {
   const { data: metrics, isLoading } = useQuery({
@@ -196,6 +197,19 @@ export default function OverviewTab() {
           </CardContent>
         </Card>
       </div>
+
+      {/* World Emissions Map */}
+      <Card>
+        <CardHeader>
+          <CardTitle>Global CO₂ Emissions by Country</CardTitle>
+          <CardDescription>Interactive world map showing carbon emissions in metric tons</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="h-96">
+            <WorldEmissionsMap />
+          </div>
+        </CardContent>
+      </Card>
 
       {/* Category Breakdown */}
       <Card>
