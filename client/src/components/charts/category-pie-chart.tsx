@@ -77,6 +77,17 @@ export default function CategoryPieChart({ data }: CategoryPieChartProps) {
     const outerX = entry.cx + outerRadius * Math.cos(-entry.midAngle * RADIAN);
     const outerY = entry.cy + outerRadius * Math.sin(-entry.midAngle * RADIAN);
     
+    // Calculate arrow head points
+    const arrowLength = 8;
+    const arrowAngle = 25 * RADIAN; // 25 degrees
+    const lineAngle = -entry.midAngle * RADIAN;
+    
+    // Arrow head points
+    const arrowX1 = outerX - arrowLength * Math.cos(lineAngle - arrowAngle);
+    const arrowY1 = outerY - arrowLength * Math.sin(lineAngle - arrowAngle);
+    const arrowX2 = outerX - arrowLength * Math.cos(lineAngle + arrowAngle);
+    const arrowY2 = outerY - arrowLength * Math.sin(lineAngle + arrowAngle);
+    
     return (
       <g>
         <line
@@ -88,11 +99,9 @@ export default function CategoryPieChart({ data }: CategoryPieChartProps) {
           strokeWidth="2"
           strokeOpacity={0.8}
         />
-        {/* Arrow head */}
-        <circle
-          cx={outerX}
-          cy={outerY}
-          r="2"
+        {/* Triangular arrow head */}
+        <polygon
+          points={`${outerX},${outerY} ${arrowX1},${arrowY1} ${arrowX2},${arrowY2}`}
           fill="#6b7280"
           opacity={0.8}
         />
