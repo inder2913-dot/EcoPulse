@@ -20,7 +20,9 @@ const countryEmissions = {
   FRA: 398,  // Paris office
   IND: 356,  // Bangalore, Mumbai development centers
   NLD: 298,  // Amsterdam office
+  ZAF: 267,  // Cape Town, Johannesburg offices
   CHE: 245,  // Zurich office
+  CHL: 198,  // Santiago office
   SWE: 189,  // Stockholm office
   NOR: 167,  // Oslo operations
   FIN: 134,  // Helsinki office
