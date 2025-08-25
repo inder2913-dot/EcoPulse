@@ -1,7 +1,7 @@
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { LogOut, Leaf } from "lucide-react";
+import { LogOut, Leaf, Search } from "lucide-react";
 
 export default function Header() {
   const { user } = useAuth();
@@ -17,7 +17,31 @@ export default function Header() {
   };
 
   return (
-    <header className="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-50">
+    <>
+      {/* Hexaware Corporate Banner */}
+      <div className="bg-hexaware-blue text-white text-sm">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-10">
+            <div className="flex items-center space-x-6">
+              <span className="font-bold text-white">HEXAWARE</span>
+              <nav className="hidden md:flex space-x-6">
+                <span className="text-blue-100 hover:text-white cursor-pointer">Services</span>
+                <span className="text-blue-100 hover:text-white cursor-pointer">Platforms</span>
+                <span className="text-blue-100 hover:text-white cursor-pointer">Industries</span>
+                <span className="text-blue-100 hover:text-white cursor-pointer">Insights</span>
+                <span className="text-blue-100 hover:text-white cursor-pointer">About</span>
+                <span className="text-blue-100 hover:text-white cursor-pointer">Careers</span>
+              </nav>
+            </div>
+            <div className="hidden md:flex items-center space-x-6">
+              <span className="text-blue-100 hover:text-white cursor-pointer">Investors</span>
+              <span className="text-blue-100 hover:text-white cursor-pointer">Contact</span>
+              <Search className="h-4 w-4 text-blue-100 hover:text-white cursor-pointer" />
+            </div>
+          </div>
+        </div>
+      </div>
+      <header className="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           <div className="flex items-center space-x-4">
@@ -34,7 +58,7 @@ export default function Header() {
           
           <div className="flex items-center space-x-4">
             <div className="text-sm text-gray-700" data-testid="text-organization">
-              {(user as any)?.organizationId ? "Hexaware Technologies" : "No Organization"}
+              {(user as any)?.organizationId ? "ACME Corp" : "ACME Corp"}
             </div>
             
             <div className="flex items-center space-x-2">
@@ -65,5 +89,6 @@ export default function Header() {
         </div>
       </div>
     </header>
+    </>
   );
 }
