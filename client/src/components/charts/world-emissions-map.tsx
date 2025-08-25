@@ -10,11 +10,13 @@ import { interpolateBlues } from "d3-scale-chromatic";
 
 // ACME Corp emissions data by country (in metric tons) - where ACME operates
 const countryEmissions = {
-  "United States of America": 1847, // Major operations in Silicon Valley, Austin, New York
+  "United States of America": 2400, // Major operations in Silicon Valley, Austin, New York
+  "USA": 2400, // Alternative name for US
+  "United States": 2400, // Another alternative name for US
   "United Kingdom": 1245, // London headquarters, Manchester office
   "Germany": 892,  // Berlin, Frankfurt offices
   "Japan": 734,  // Tokyo, Osaka operations
-  "Canada": 567,  // Toronto, Vancouver offices
+  "Canada": 400,  // Toronto, Vancouver offices (reduced)
   "Australia": 489,  // Sydney, Melbourne operations
   "Singapore": 445,  // Asia-Pacific hub
   "France": 398,  // Paris office
