@@ -26,8 +26,6 @@ export default function Header() {
               <span className="font-bold text-white">HEXAWARE</span>
             </div>
             <div className="hidden md:flex items-center space-x-6">
-              <span className="text-blue-100 hover:text-white cursor-pointer">Investors</span>
-              <span className="text-blue-100 hover:text-white cursor-pointer">Contact</span>
               <Search className="h-4 w-4 text-blue-100 hover:text-white cursor-pointer" />
             </div>
           </div>
