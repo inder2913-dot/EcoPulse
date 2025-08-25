@@ -48,7 +48,7 @@ export default function CategoryPieChart({ data }: CategoryPieChartProps) {
 
   const renderCustomLabel = (entry: any) => {
     const RADIAN = Math.PI / 180;
-    const radius = entry.outerRadius + 30;
+    const radius = entry.outerRadius + 40;
     const x = entry.cx + radius * Math.cos(-entry.midAngle * RADIAN);
     const y = entry.cy + radius * Math.sin(-entry.midAngle * RADIAN);
     
@@ -60,10 +60,43 @@ export default function CategoryPieChart({ data }: CategoryPieChartProps) {
         textAnchor={x > entry.cx ? 'start' : 'end'} 
         dominantBaseline="central"
         fontSize="14"
-        fontWeight="500"
+        fontWeight="600"
       >
         {`${entry.name} ${entry.percentage}%`}
       </text>
+    );
+  };
+
+  const renderCustomLabelLine = (entry: any) => {
+    const RADIAN = Math.PI / 180;
+    const innerRadius = entry.outerRadius + 5;
+    const outerRadius = entry.outerRadius + 35;
+    
+    const innerX = entry.cx + innerRadius * Math.cos(-entry.midAngle * RADIAN);
+    const innerY = entry.cy + innerRadius * Math.sin(-entry.midAngle * RADIAN);
+    const outerX = entry.cx + outerRadius * Math.cos(-entry.midAngle * RADIAN);
+    const outerY = entry.cy + outerRadius * Math.sin(-entry.midAngle * RADIAN);
+    
+    return (
+      <g>
+        <line
+          x1={innerX}
+          y1={innerY}
+          x2={outerX}
+          y2={outerY}
+          stroke="#6b7280"
+          strokeWidth="2"
+          strokeOpacity={0.8}
+        />
+        {/* Arrow head */}
+        <circle
+          cx={outerX}
+          cy={outerY}
+          r="2"
+          fill="#6b7280"
+          opacity={0.8}
+        />
+      </g>
     );
   };
 
@@ -112,7 +145,7 @@ export default function CategoryPieChart({ data }: CategoryPieChartProps) {
           data={chartData}
           cx="50%"
           cy="50%"
-          labelLine={false}
+          labelLine={renderCustomLabelLine}
           label={renderCustomLabel}
           outerRadius={80}
           paddingAngle={2}
