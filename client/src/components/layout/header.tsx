@@ -19,7 +19,7 @@ export default function Header() {
   return (
     <>
       {/* Hexaware Corporate Banner */}
-      <div className="bg-hexaware-blue text-white text-sm">
+      <div className="bg-hexaware-blue text-white text-sm shadow-md">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-10">
             <div className="flex items-center space-x-6">
@@ -31,15 +31,15 @@ export default function Header() {
           </div>
         </div>
       </div>
-      <header className="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-50">
+      <header className="modern-header sticky top-0 z-40 backdrop-blur-md bg-white/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           <div className="flex items-center space-x-4">
             <div className="flex items-center space-x-2">
-              <div className="w-8 h-8 bg-hexaware-blue rounded-lg flex items-center justify-center">
+              <div className="w-8 h-8 bg-hexaware-blue rounded-xl flex items-center justify-center shadow-lg">
                 <Leaf className="h-5 w-5 text-white" />
               </div>
-              <h1 className="text-xl font-bold text-gray-900" data-testid="text-app-title">
+              <h1 className="text-xl font-bold gradient-text" data-testid="text-app-title">
                 Hexaware EcoPulse
               </h1>
             </div>
@@ -47,14 +47,14 @@ export default function Header() {
           </div>
           
           <div className="flex items-center space-x-4">
-            <div className="text-sm text-gray-700" data-testid="text-organization">
+            <div className="text-sm font-medium bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent px-3 py-1 bg-blue-50/50 rounded-full border border-blue-200/50" data-testid="text-organization">
               {(user as any)?.organizationId ? "ACME Corp" : "ACME Corp"}
             </div>
             
             <div className="flex items-center space-x-2">
-              <Avatar className="h-8 w-8">
+              <Avatar className="h-8 w-8 ring-2 ring-blue-200 shadow-md">
                 <AvatarImage src={(user as any)?.profileImageUrl || ""} />
-                <AvatarFallback className="bg-gray-300 text-gray-600 text-sm">
+                <AvatarFallback className="bg-gradient-to-br from-blue-500 to-purple-600 text-white text-sm font-medium">
                   {getInitials((user as any)?.firstName, (user as any)?.lastName)}
                 </AvatarFallback>
               </Avatar>
