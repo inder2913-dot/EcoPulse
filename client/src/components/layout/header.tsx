@@ -24,14 +24,6 @@ export default function Header() {
           <div className="flex justify-between items-center h-10">
             <div className="flex items-center space-x-6">
               <span className="font-bold text-white">HEXAWARE</span>
-              <nav className="hidden md:flex space-x-6">
-                <span className="text-blue-100 hover:text-white cursor-pointer">Services</span>
-                <span className="text-blue-100 hover:text-white cursor-pointer">Platforms</span>
-                <span className="text-blue-100 hover:text-white cursor-pointer">Industries</span>
-                <span className="text-blue-100 hover:text-white cursor-pointer">Insights</span>
-                <span className="text-blue-100 hover:text-white cursor-pointer">About</span>
-                <span className="text-blue-100 hover:text-white cursor-pointer">Careers</span>
-              </nav>
             </div>
             <div className="hidden md:flex items-center space-x-6">
               <span className="text-blue-100 hover:text-white cursor-pointer">Investors</span>
