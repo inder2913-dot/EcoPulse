@@ -90,18 +90,39 @@ export class DatabaseStorage implements IStorage {
   }
 
   async upsertUser(userData: UpsertUser): Promise<User> {
-    const [user] = await db
-      .insert(users)
-      .values(userData)
-      .onConflictDoUpdate({
-        target: users.id,
-        set: {
+    // Check if user already exists
+    const existingUser = await this.getUser(userData.id as string);
+    
+    if (existingUser) {
+      // Update existing user
+      const [user] = await db
+        .insert(users)
+        .values(userData)
+        .onConflictDoUpdate({
+          target: users.id,
+          set: {
+            ...userData,
+            updatedAt: new Date(),
+          },
+        })
+        .returning();
+      return user;
+    } else {
+      // Create default organization for new user
+      const defaultOrg = await this.createOrganization({
+        name: "Hexaware Technologies"
+      });
+      
+      // Create new user with organization
+      const [user] = await db
+        .insert(users)
+        .values({
           ...userData,
-          updatedAt: new Date(),
-        },
-      })
-      .returning();
-    return user;
+          organizationId: defaultOrg.id
+        })
+        .returning();
+      return user;
+    }
   }
   
   // Organization operations

@@ -39,14 +39,25 @@ export default function Landing() {
           <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
             HexawareTrax helps organizations measure, track, and visualize their sustainability metrics across devices, cloud infrastructure, facilities, and transportation.
           </p>
-          <Button 
-            size="lg"
-            onClick={() => window.location.href = '/api/login'}
-            className="bg-hexaware-blue hover:bg-blue-700 text-lg px-8 py-3"
-            data-testid="button-get-started"
-          >
-            Get Started
-          </Button>
+          <div className="flex gap-4 justify-center">
+            <Button 
+              size="lg"
+              onClick={() => window.location.href = '/api/login'}
+              className="bg-hexaware-blue hover:bg-blue-700 text-lg px-8 py-3"
+              data-testid="button-get-started"
+            >
+              Get Started
+            </Button>
+            <Button 
+              size="lg"
+              variant="outline"
+              onClick={() => window.location.href = '/dashboard'}
+              className="border-hexaware-blue text-hexaware-blue hover:bg-blue-50 text-lg px-8 py-3"
+              data-testid="button-dashboard"
+            >
+              Enter Dashboard
+            </Button>
+          </div>
         </div>
       </div>
 
