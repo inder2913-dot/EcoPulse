@@ -6,19 +6,19 @@ export default function Landing() {
   return (
     <div className="min-h-screen bg-hexaware-gray">
       {/* Header */}
-      <header className="modern-header backdrop-blur-md bg-white/80">
+      <header className="modern-header backdrop-blur-xl bg-white/10 border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center space-x-2">
-              <div className="w-8 h-8 bg-hexaware-blue rounded-xl flex items-center justify-center shadow-lg">
+              <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-2xl flex items-center justify-center shadow-xl glow floating">
                 <Leaf className="h-5 w-5 text-white" />
               </div>
-              <h1 className="text-xl font-bold gradient-text">HexawareTrax</h1>
-              <span className="text-sm text-gray-500">Sustainability Tracker</span>
+              <h1 className="text-2xl font-black gradient-text tracking-tight">HexawareTrax</h1>
+              <span className="text-sm font-medium bg-gradient-to-r from-gray-600 to-blue-600 bg-clip-text text-transparent">Sustainability Tracker</span>
             </div>
             <Button 
               onClick={() => window.location.href = '/api/login'}
-              className="bg-hexaware-blue hover:bg-blue-700 modern-button"
+              className="modern-button text-white font-bold px-8 py-3 rounded-2xl"
               data-testid="button-login"
             >
               Sign In
@@ -28,25 +28,26 @@ export default function Landing() {
       </header>
 
       {/* Hero Section */}
-      <div className="relative bg-gradient-to-br from-blue-50 via-white to-purple-50 py-20 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-blue-100/20 to-purple-100/20"></div>
-        <div className="absolute top-10 left-10 w-72 h-72 bg-gradient-to-br from-blue-400/10 to-purple-400/10 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-10 right-10 w-96 h-96 bg-gradient-to-br from-purple-400/10 to-pink-400/10 rounded-full blur-3xl"></div>
+      <div className="relative hero-gradient py-24 overflow-hidden">
+        <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-blue-600/5 via-transparent to-purple-600/5"></div>
+        <div className="absolute -top-40 -left-40 w-96 h-96 bg-gradient-to-br from-blue-500/20 to-cyan-500/20 rounded-full blur-3xl animate-pulse"></div>
+        <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-gradient-to-br from-purple-500/20 to-pink-500/20 rounded-full blur-3xl animate-pulse"></div>
+        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full h-full bg-gradient-to-r from-transparent via-blue-500/5 to-transparent"></div>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="w-16 h-16 bg-hexaware-blue rounded-2xl flex items-center justify-center mx-auto mb-8 shadow-xl transform hover:scale-110 transition-transform duration-300">
-            <Leaf className="h-8 w-8 text-white" />
+          <div className="w-20 h-20 bg-gradient-to-br from-blue-500 via-blue-600 to-indigo-700 rounded-3xl flex items-center justify-center mx-auto mb-10 shadow-2xl glow pulse-glow floating">
+            <Leaf className="h-10 w-10 text-white drop-shadow-lg" />
           </div>
-          <h1 className="text-5xl font-bold bg-gradient-to-r from-gray-900 via-blue-800 to-purple-800 bg-clip-text text-transparent mb-6 leading-tight">
+          <h1 className="text-6xl md:text-7xl font-black bg-gradient-to-r from-slate-900 via-blue-800 to-purple-900 bg-clip-text text-transparent mb-8 leading-tight tracking-tight">
             Track Your Organization's Carbon Footprint
           </h1>
-          <p className="text-xl text-gray-700/80 mb-10 max-w-3xl mx-auto leading-relaxed">
+          <p className="text-xl md:text-2xl font-medium text-gray-700/90 mb-12 max-w-4xl mx-auto leading-relaxed">
             HexawareTrax helps organizations measure, track, and visualize their sustainability metrics across devices, cloud infrastructure, facilities, and transportation.
           </p>
           <div className="flex gap-4 justify-center">
             <Button 
               size="lg"
               onClick={() => window.location.href = '/api/login'}
-              className="bg-hexaware-blue hover:bg-blue-700 text-lg px-10 py-4 modern-button shadow-xl hover:shadow-2xl"
+              className="modern-button text-white font-bold text-xl px-12 py-5 rounded-2xl text-shadow-sm"
               data-testid="button-get-started"
             >
               Get Started
@@ -55,7 +56,7 @@ export default function Landing() {
               size="lg"
               variant="outline"
               onClick={() => window.location.href = '/dashboard'}
-              className="border-2 border-blue-500/30 text-blue-700 hover:bg-blue-50/50 text-lg px-10 py-4 modern-button glass shadow-lg hover:shadow-xl backdrop-blur-sm"
+              className="border-2 border-blue-400/40 text-blue-800 hover:bg-blue-50/70 text-xl px-12 py-5 font-bold rounded-2xl glass shadow-xl hover:shadow-2xl backdrop-blur-md transform hover:scale-105 transition-all duration-300"
               data-testid="button-dashboard"
             >
               Enter Dashboard
@@ -65,24 +66,25 @@ export default function Landing() {
       </div>
 
       {/* Features Grid */}
-      <div className="py-20 bg-gradient-to-br from-white to-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">
+      <div className="py-24 bg-gradient-to-br from-white via-blue-50/30 to-purple-50/30 relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-r from-blue-500/5 via-transparent to-purple-500/5"></div>
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
+          <div className="text-center mb-20">
+            <h2 className="text-4xl md:text-5xl font-black bg-gradient-to-r from-gray-900 via-blue-800 to-purple-900 bg-clip-text text-transparent mb-6 tracking-tight">
               Comprehensive Sustainability Tracking
             </h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+            <p className="text-xl font-medium text-gray-700/90 max-w-3xl mx-auto">
               Monitor carbon emissions across all aspects of your organization with our integrated dashboard
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
             <Card className="modern-card hover:shadow-xl transform hover:-translate-y-2 transition-all duration-300 border-0">
               <CardHeader>
                 <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center mb-4 shadow-lg">
                   <BarChart3 className="h-6 w-6 text-white" />
                 </div>
-                <CardTitle className="text-gray-900">Dashboard Overview</CardTitle>
+                <CardTitle className="text-xl font-bold bg-gradient-to-r from-gray-900 to-blue-800 bg-clip-text text-transparent">Dashboard Overview</CardTitle>
                 <CardDescription>
                   Real-time KPIs showing total CO₂e emissions, monthly trends, and reduction targets vs actual performance.
                 </CardDescription>
@@ -96,7 +98,7 @@ export default function Landing() {
                     <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"/>
                   </svg>
                 </div>
-                <CardTitle className="text-gray-900">Device Tracking</CardTitle>
+                <CardTitle className="text-xl font-bold bg-gradient-to-r from-gray-900 to-green-700 bg-clip-text text-transparent">Device Tracking</CardTitle>
                 <CardDescription>
                   Monitor carbon emissions from laptops, desktops, and mobile devices based on energy consumption and usage patterns.
                 </CardDescription>
@@ -108,7 +110,7 @@ export default function Landing() {
                 <div className="w-12 h-12 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-xl flex items-center justify-center mb-4 shadow-lg">
                   <Cloud className="h-6 w-6 text-white" />
                 </div>
-                <CardTitle className="text-gray-900">Cloud & Servers</CardTitle>
+                <CardTitle className="text-xl font-bold bg-gradient-to-r from-gray-900 to-yellow-600 bg-clip-text text-transparent">Cloud & Servers</CardTitle>
                 <CardDescription>
                   Track emissions from on-premises servers and cloud workloads with AWS, Azure, and GCP integration.
                 </CardDescription>
@@ -120,7 +122,7 @@ export default function Landing() {
                 <div className="w-12 h-12 bg-gradient-to-br from-red-500 to-pink-600 rounded-xl flex items-center justify-center mb-4 shadow-lg">
                   <Building className="h-6 w-6 text-white" />
                 </div>
-                <CardTitle className="text-gray-900">Buildings & Facilities</CardTitle>
+                <CardTitle className="text-xl font-bold bg-gradient-to-r from-gray-900 to-red-600 bg-clip-text text-transparent">Buildings & Facilities</CardTitle>
                 <CardDescription>
                   Monitor energy consumption from HVAC, lighting, and water usage converted to CO₂e emissions.
                 </CardDescription>
@@ -132,7 +134,7 @@ export default function Landing() {
                 <div className="w-12 h-12 bg-gradient-to-br from-purple-500 to-violet-600 rounded-xl flex items-center justify-center mb-4 shadow-lg">
                   <Car className="h-6 w-6 text-white" />
                 </div>
-                <CardTitle className="text-gray-900">Transportation</CardTitle>
+                <CardTitle className="text-xl font-bold bg-gradient-to-r from-gray-900 to-purple-600 bg-clip-text text-transparent">Transportation</CardTitle>
                 <CardDescription>
                   Track employee commuting, business travel, and fleet emissions with detailed vehicle type analysis.
                 </CardDescription>
@@ -144,7 +146,7 @@ export default function Landing() {
                 <div className="w-12 h-12 bg-gradient-to-br from-orange-500 to-amber-600 rounded-xl flex items-center justify-center mb-4 shadow-lg">
                   <Lightbulb className="h-6 w-6 text-white" />
                 </div>
-                <CardTitle className="text-gray-900">Sustainability Insights</CardTitle>
+                <CardTitle className="text-xl font-bold bg-gradient-to-r from-gray-900 to-orange-600 bg-clip-text text-transparent">Sustainability Insights</CardTitle>
                 <CardDescription>
                   Get actionable recommendations and benchmarking insights to reduce your carbon footprint effectively.
                 </CardDescription>
@@ -169,7 +171,7 @@ export default function Landing() {
           <Button 
             size="lg"
             onClick={() => window.location.href = '/api/login'}
-            className="bg-white text-blue-700 hover:bg-gray-50 text-lg px-10 py-4 modern-button shadow-xl hover:shadow-2xl"
+            className="bg-white/95 text-blue-800 hover:bg-white text-xl px-12 py-5 font-bold rounded-2xl shadow-2xl hover:shadow-3xl transform hover:scale-105 transition-all duration-300 backdrop-blur-sm border border-white/20"
             data-testid="button-start-tracking"
           >
             Start Tracking Now
