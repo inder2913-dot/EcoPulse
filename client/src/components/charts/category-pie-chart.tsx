@@ -48,16 +48,19 @@ export default function CategoryPieChart({ data }: CategoryPieChartProps) {
 
   const renderCustomLabel = (entry: any) => {
     const RADIAN = Math.PI / 180;
-    const radius = entry.outerRadius + 40;
+    const radius = entry.outerRadius + 45;
     const x = entry.cx + radius * Math.cos(-entry.midAngle * RADIAN);
     const y = entry.cy + radius * Math.sin(-entry.midAngle * RADIAN);
     
+    // Add extra padding for left-side labels to prevent cropping
+    const adjustedX = x < entry.cx && x < 50 ? Math.max(x, 10) : x;
+    
     return (
       <text 
-        x={x} 
+        x={adjustedX} 
         y={y} 
         fill="#374151" 
-        textAnchor={x > entry.cx ? 'start' : 'end'} 
+        textAnchor={adjustedX > entry.cx ? 'start' : 'end'} 
         dominantBaseline="central"
         fontSize="14"
         fontWeight="600"
@@ -70,12 +73,15 @@ export default function CategoryPieChart({ data }: CategoryPieChartProps) {
   const renderCustomLabelLine = (entry: any) => {
     const RADIAN = Math.PI / 180;
     const innerRadius = entry.outerRadius + 5;
-    const outerRadius = entry.outerRadius + 35;
+    const outerRadius = entry.outerRadius + 40;
     
     const innerX = entry.cx + innerRadius * Math.cos(-entry.midAngle * RADIAN);
     const innerY = entry.cy + innerRadius * Math.sin(-entry.midAngle * RADIAN);
     const outerX = entry.cx + outerRadius * Math.cos(-entry.midAngle * RADIAN);
     const outerY = entry.cy + outerRadius * Math.sin(-entry.midAngle * RADIAN);
+    
+    // Adjust line endpoint for left-side labels to prevent cropping
+    const adjustedOuterX = outerX < entry.cx && outerX < 50 ? Math.max(outerX, 10) : outerX;
     
     // Calculate arrow head points
     const arrowLength = 8;
@@ -93,7 +99,7 @@ export default function CategoryPieChart({ data }: CategoryPieChartProps) {
         <line
           x1={innerX}
           y1={innerY}
-          x2={outerX}
+          x2={adjustedOuterX}
           y2={outerY}
           stroke="#6b7280"
           strokeWidth="2"
@@ -101,7 +107,7 @@ export default function CategoryPieChart({ data }: CategoryPieChartProps) {
         />
         {/* Triangular arrow head */}
         <polygon
-          points={`${outerX},${outerY} ${arrowX1},${arrowY1} ${arrowX2},${arrowY2}`}
+          points={`${adjustedOuterX},${outerY} ${arrowX1},${arrowY1} ${arrowX2},${arrowY2}`}
           fill="#6b7280"
           opacity={0.8}
         />
@@ -152,11 +158,11 @@ export default function CategoryPieChart({ data }: CategoryPieChartProps) {
         </defs>
         <Pie
           data={chartData}
-          cx="50%"
+          cx="55%"
           cy="50%"
           labelLine={renderCustomLabelLine}
           label={renderCustomLabel}
-          outerRadius={80}
+          outerRadius={75}
           paddingAngle={2}
           dataKey="percentage"
           strokeWidth={3}
