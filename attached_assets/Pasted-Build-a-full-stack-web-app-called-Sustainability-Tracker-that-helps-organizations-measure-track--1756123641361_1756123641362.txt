@@ -1,0 +1,71 @@
+Build a full-stack web app called “Sustainability Tracker” that helps organizations measure, track, and visualize their carbon footprint.
+
+Requirements:
+
+Frontend: React + TypeScript, clean dashboard UI (similar to Geckoboard dashboards). Use charts, graphs, and cards to present sustainability metrics.
+
+Backend: Node.js/Express with TypeScript, REST API endpoints for retrieving sustainability data.
+
+Database: PostgreSQL for storing metrics.
+
+Core Features:
+
+Dashboard Overview Tab
+
+Show organization’s total carbon footprint across all sources.
+
+KPIs: Total CO₂e (year-to-date), Monthly CO₂e, Reduction targets vs actual.
+
+Endpoints Tab
+
+Track carbon emissions from user laptops, desktops, mobile devices (based on energy consumption, usage hours).
+
+Servers & Cloud Tab
+
+Track emissions from on-prem servers (power usage, cooling overhead) and cloud workloads (compute hours, storage).
+
+Allow input/API sync for AWS, Azure, GCP energy consumption.
+
+Buildings & Facilities Tab
+
+Energy consumption of office buildings, HVAC, lighting, water usage → converted into CO₂e.
+
+Transportation Tab
+
+Track employee commuting/travel (miles, vehicle type, flights) into emissions.
+
+Data Input
+
+Simple forms + CSV upload for organizations to provide raw data.
+
+Visualization
+
+Use charts for trends, pie charts for category breakdown, gauges for target vs actual.
+
+Sustainability Insights Tab
+
+Show recommendations (e.g., “Switch 20% of servers to renewable-powered data centers to save X tons CO₂e”).
+
+Tech Stack & Libraries:
+
+React with TypeScript, TailwindCSS for styling, Recharts (or Chart.js) for charts.
+
+Backend Node.js with Express + TypeScript.
+
+PostgreSQL with Prisma or Drizzle ORM.
+
+Authentication (basic login) to allow multiple org users.
+
+Deliverables:
+
+A working webapp with modular pages/tabs (Overview, Endpoints, Servers/Cloud, Buildings, Transportation, Insights).
+
+Mock data seeded in database for demo dashboards.
+
+API endpoints documented.
+
+Design:
+
+Clean, modern, responsive dashboard layout.
+
+Similar to Geckoboard sustainability dashboards.
