@@ -37,7 +37,16 @@ interface WorldEmissionsMapProps {
 
 export default function WorldEmissionsMap({ data = countryEmissions }: WorldEmissionsMapProps) {
   const maxEmission = Math.max(...Object.values(data));
-  const colorScale = scaleSequential(interpolateBlues).domain([0, maxEmission]);
+  
+  // Custom color mapping for better visibility
+  const getCountryColor = (emissions: number) => {
+    if (emissions === 0) return "#F5F4F6";
+    if (emissions < 200) return "#bae6fd";  // Light blue
+    if (emissions < 400) return "#7dd3fc";  // Medium light blue  
+    if (emissions < 600) return "#38bdf8";  // Medium blue
+    if (emissions < 1000) return "#0ea5e9"; // Dark blue
+    return "#0284c7";  // Darkest blue
+  };
 
   return (
     <div className="w-full h-full overflow-hidden">
@@ -63,7 +72,7 @@ export default function WorldEmissionsMap({ data = countryEmissions }: WorldEmis
                 <Geography
                   key={geo.rsmKey}
                   geography={geo}
-                  fill={emissions > 0 ? colorScale(emissions) : "#F5F4F6"}
+                  fill={getCountryColor(emissions)}
                   stroke="#FFFFFF"
                   strokeWidth={0.5}
                   style={{
