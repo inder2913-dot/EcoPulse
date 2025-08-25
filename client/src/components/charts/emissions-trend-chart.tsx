@@ -59,7 +59,7 @@ export default function EmissionsTrendChart({ data }: EmissionsTrendChartProps) 
         <Line
           type="monotone"
           dataKey="target"
-          stroke="#E5E7EB"
+          stroke="#9ca3af"
           strokeWidth={2}
           strokeDasharray="5 5"
           dot={false}
