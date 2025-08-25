@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
-import { ArrowDown, ArrowUp, TrendingDown, TrendingUp, Target, Zap } from "lucide-react";
+import { ArrowDown, ArrowUp, TrendingDown, TrendingUp, Target, Zap, BarChart3, Calendar, Users } from "lucide-react";
 import EmissionsTrendChart from "@/components/charts/emissions-trend-chart";
 import CategoryPieChart from "@/components/charts/category-pie-chart";
 
@@ -75,21 +75,19 @@ export default function OverviewTab() {
   return (
     <div className="space-y-8">
       {/* KPI Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <Card>
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+        <Card className="modern-card">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
-              <div>
+              <div className="flex-1">
                 <p className="text-sm font-medium text-gray-600">Total CO₂e (YTD)</p>
                 <p className="text-3xl font-bold text-gray-900" data-testid="text-total-co2e">
                   {kpiData.totalCO2e.toLocaleString()}
                 </p>
                 <p className="text-xs text-gray-500">metric tons</p>
               </div>
-              <div className="w-12 h-12 bg-hexaware-red bg-opacity-10 rounded-lg flex items-center justify-center">
-                <svg className="h-6 w-6 text-hexaware-red" fill="currentColor" viewBox="0 0 20 20">
-                  <path fillRule="evenodd" d="M4 4a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2H4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1z" clipRule="evenodd" />
-                </svg>
+              <div className="w-14 h-14 bg-red-500 rounded-xl flex items-center justify-center shadow-lg">
+                <BarChart3 className="h-7 w-7 text-white" />
               </div>
             </div>
             <div className="mt-4 flex items-center">
@@ -100,20 +98,18 @@ export default function OverviewTab() {
           </CardContent>
         </Card>
 
-        <Card>
+        <Card className="modern-card">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
-              <div>
+              <div className="flex-1">
                 <p className="text-sm font-medium text-gray-600">Monthly CO₂e</p>
                 <p className="text-3xl font-bold text-gray-900" data-testid="text-monthly-co2e">
                   {kpiData.monthlyCO2e}
                 </p>
                 <p className="text-xs text-gray-500">metric tons</p>
               </div>
-              <div className="w-12 h-12 bg-hexaware-blue bg-opacity-10 rounded-lg flex items-center justify-center">
-                <svg className="h-6 w-6 text-hexaware-blue" fill="currentColor" viewBox="0 0 20 20">
-                  <path fillRule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clipRule="evenodd" />
-                </svg>
+              <div className="w-14 h-14 bg-blue-500 rounded-xl flex items-center justify-center shadow-lg">
+                <Calendar className="h-7 w-7 text-white" />
               </div>
             </div>
             <div className="mt-4 flex items-center">
@@ -124,18 +120,18 @@ export default function OverviewTab() {
           </CardContent>
         </Card>
 
-        <Card>
+        <Card className="modern-card">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
-              <div>
+              <div className="flex-1">
                 <p className="text-sm font-medium text-gray-600">Target Progress</p>
                 <p className="text-3xl font-bold text-gray-900" data-testid="text-target-progress">
                   {kpiData.targetProgress}%
                 </p>
                 <p className="text-xs text-gray-500">of 25% reduction</p>
               </div>
-              <div className="w-12 h-12 bg-hexaware-green bg-opacity-10 rounded-lg flex items-center justify-center">
-                <Target className="h-6 w-6 text-hexaware-green" />
+              <div className="w-14 h-14 bg-green-500 rounded-xl flex items-center justify-center shadow-lg">
+                <Target className="h-7 w-7 text-white" />
               </div>
             </div>
             <div className="mt-4">
@@ -144,18 +140,18 @@ export default function OverviewTab() {
           </CardContent>
         </Card>
 
-        <Card>
+        <Card className="modern-card">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
-              <div>
+              <div className="flex-1">
                 <p className="text-sm font-medium text-gray-600">Carbon Intensity</p>
                 <p className="text-3xl font-bold text-gray-900" data-testid="text-carbon-intensity">
                   {kpiData.carbonIntensity}
                 </p>
                 <p className="text-xs text-gray-500">tCO₂e per employee</p>
               </div>
-              <div className="w-12 h-12 bg-hexaware-yellow bg-opacity-10 rounded-lg flex items-center justify-center">
-                <TrendingDown className="h-6 w-6 text-hexaware-yellow" />
+              <div className="w-14 h-14 bg-yellow-500 rounded-xl flex items-center justify-center shadow-lg">
+                <Users className="h-7 w-7 text-white" />
               </div>
             </div>
             <div className="mt-4 flex items-center">
