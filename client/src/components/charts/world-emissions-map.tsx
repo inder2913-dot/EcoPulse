@@ -40,14 +40,14 @@ interface WorldEmissionsMapProps {
 export default function WorldEmissionsMap({ data = countryEmissions }: WorldEmissionsMapProps) {
   const maxEmission = Math.max(...Object.values(data));
   
-  // Custom color mapping for better visibility
+  // Custom color mapping with high contrast for better visibility
   const getCountryColor = (emissions: number) => {
-    if (emissions === 0) return "#F5F4F6";
-    if (emissions < 200) return "#bae6fd";  // Light blue
-    if (emissions < 400) return "#7dd3fc";  // Medium light blue  
-    if (emissions < 600) return "#38bdf8";  // Medium blue
-    if (emissions < 1000) return "#0ea5e9"; // Dark blue
-    return "#0284c7";  // Darkest blue
+    if (emissions === 0) return "#f8fafc";        // Very light gray
+    if (emissions < 200) return "#fed7aa";        // Light orange
+    if (emissions < 400) return "#fb923c";        // Medium orange  
+    if (emissions < 600) return "#ea580c";        // Dark orange
+    if (emissions < 1000) return "#dc2626";       // Red
+    return "#7f1d1d";                             // Dark red - highest emissions
   };
 
   return (
@@ -117,24 +117,24 @@ export default function WorldEmissionsMap({ data = countryEmissions }: WorldEmis
         <h4 className="text-sm font-medium text-gray-700 text-center">ACME Corp CO₂ Emissions (tCO₂e)</h4>
         <div className="flex items-center justify-center space-x-6">
           <div className="flex items-center space-x-2">
-            <div className="w-4 h-4 rounded" style={{ backgroundColor: '#f0f9ff' }}></div>
-            <span className="text-xs text-gray-600">100-300</span>
+            <div className="w-4 h-4 rounded" style={{ backgroundColor: '#fed7aa' }}></div>
+            <span className="text-xs text-gray-600">100-200</span>
           </div>
           <div className="flex items-center space-x-2">
-            <div className="w-4 h-4 rounded" style={{ backgroundColor: '#bae6fd' }}></div>
-            <span className="text-xs text-gray-600">300-500</span>
+            <div className="w-4 h-4 rounded" style={{ backgroundColor: '#fb923c' }}></div>
+            <span className="text-xs text-gray-600">200-400</span>
           </div>
           <div className="flex items-center space-x-2">
-            <div className="w-4 h-4 rounded" style={{ backgroundColor: '#7dd3fc' }}></div>
-            <span className="text-xs text-gray-600">500-800</span>
+            <div className="w-4 h-4 rounded" style={{ backgroundColor: '#ea580c' }}></div>
+            <span className="text-xs text-gray-600">400-600</span>
           </div>
           <div className="flex items-center space-x-2">
-            <div className="w-4 h-4 rounded" style={{ backgroundColor: '#38bdf8' }}></div>
-            <span className="text-xs text-gray-600">800-1200</span>
+            <div className="w-4 h-4 rounded" style={{ backgroundColor: '#dc2626' }}></div>
+            <span className="text-xs text-gray-600">600-1000</span>
           </div>
           <div className="flex items-center space-x-2">
-            <div className="w-4 h-4 rounded" style={{ backgroundColor: '#0284c7' }}></div>
-            <span className="text-xs text-gray-600">1200+</span>
+            <div className="w-4 h-4 rounded" style={{ backgroundColor: '#7f1d1d' }}></div>
+            <span className="text-xs text-gray-600">1000+</span>
           </div>
         </div>
       </div>
