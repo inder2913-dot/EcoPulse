@@ -1,4 +1,4 @@
-import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Legend } from 'recharts';
+import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, LabelList } from 'recharts';
 
 interface CategoryData {
   name: string;
@@ -46,19 +46,24 @@ export default function CategoryPieChart({ data }: CategoryPieChartProps) {
     return null;
   };
 
-  const CustomLegend = ({ payload }: any) => {
+  const renderCustomLabel = (entry: any) => {
+    const RADIAN = Math.PI / 180;
+    const radius = entry.outerRadius + 30;
+    const x = entry.cx + radius * Math.cos(-entry.midAngle * RADIAN);
+    const y = entry.cy + radius * Math.sin(-entry.midAngle * RADIAN);
+    
     return (
-      <div className="grid grid-cols-2 gap-3 mt-6 px-4">
-        {payload.map((entry: any, index: number) => (
-          <div key={index} className="flex items-center">
-            <div 
-              className="w-4 h-4 rounded-full mr-3 shadow-sm"
-              style={{ backgroundColor: entry.color }}
-            />
-            <span className="text-sm font-medium text-gray-700">{entry.value}</span>
-          </div>
-        ))}
-      </div>
+      <text 
+        x={x} 
+        y={y} 
+        fill="#374151" 
+        textAnchor={x > entry.cx ? 'start' : 'end'} 
+        dominantBaseline="central"
+        fontSize="14"
+        fontWeight="500"
+      >
+        {`${entry.name} ${entry.percentage}%`}
+      </text>
     );
   };
 
@@ -68,10 +73,11 @@ export default function CategoryPieChart({ data }: CategoryPieChartProps) {
         <Pie
           data={chartData}
           cx="50%"
-          cy="40%"
-          innerRadius={50}
-          outerRadius={90}
-          paddingAngle={3}
+          cy="50%"
+          labelLine={false}
+          label={renderCustomLabel}
+          outerRadius={80}
+          paddingAngle={2}
           dataKey="percentage"
           strokeWidth={2}
           stroke="#ffffff"
@@ -81,7 +87,6 @@ export default function CategoryPieChart({ data }: CategoryPieChartProps) {
           ))}
         </Pie>
         <Tooltip content={<CustomTooltip />} />
-        <Legend content={<CustomLegend />} />
       </PieChart>
     </ResponsiveContainer>
   );
