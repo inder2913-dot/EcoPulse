@@ -11,21 +11,13 @@ import Dashboard from "@/pages/dashboard";
 function Router() {
   const { isAuthenticated, isLoading } = useAuth();
 
-  // If user is not authenticated and tries to access dashboard, redirect to login
-  if (!isLoading && !isAuthenticated && window.location.pathname === '/dashboard') {
-    window.location.href = '/api/login';
-    return null;
-  }
-
   return (
     <Switch>
+      <Route path="/dashboard" component={Dashboard} />
       {isLoading || !isAuthenticated ? (
         <Route path="/" component={Landing} />
       ) : (
-        <>
-          <Route path="/" component={Dashboard} />
-          <Route path="/dashboard" component={Dashboard} />
-        </>
+        <Route path="/" component={Dashboard} />
       )}
       <Route component={NotFound} />
     </Switch>
